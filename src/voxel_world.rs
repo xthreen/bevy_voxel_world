@@ -389,6 +389,19 @@ impl<C: VoxelWorldConfig> VoxelWorld<'_, C> {
             raycast_result
         })
     }
+
+    pub fn clear_chunk_map(&mut self, commands: &mut Commands) {
+        let map = self.chunk_map.get_map();
+
+        let mut write_map = map.write().unwrap();
+
+        for (_pos, data) in write_map.iter() {
+            let entity = data.get_entity();
+            commands.entity(entity).despawn();
+        }
+
+        write_map.clear();
+    }
 }
 
 /// Returns a tuple of the chunk position and the voxel position within the chunk.
